@@ -7,7 +7,7 @@ interface ExperienceCardProps {
     end: string;
     description: string;
     skills: string[];
-    logoPath?: string | null;
+    logoUrl?: string | null;
 }
 
 export default function ExperienceCard({
