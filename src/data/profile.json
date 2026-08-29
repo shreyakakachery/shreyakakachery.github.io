@@ -3,29 +3,60 @@
     "name": "Shreya Kakachery",
     "tagline": "Jack of All Trades, Master of Data Science",
     "bio": "Curiosity killed the cat, but satisfaction brought it back. Likewise, my goal is to expand my perspective, to live, learn, and grow. Experience is my teacher.",
-    "imagePath": "headshot.jpg"
+    "imagePath": "headshot.png"
   },
   "education": [
     {
       "program": "Master of Data Science",
       "institution": "University of British Columbia",
       "start": "Sep 2025",
-      "end": "Jun 2026"
+      "end": "Jun 2026",
+      "logoPath": "logos/mds-logo.png"
+    },
+    {
+      "program": "Diploma in Software Engineering",
+      "institution": "BrainStation",
+      "start": "Jan 2025",
+      "end": "Mar 2025",
+      "logoPath": "logos/brainstation-logo.png"
     },
     {
       "program": "BSc. Behavioural Neuroscience",
       "institution": "University of British Columbia",
       "start": "Sep 2020",
-      "end": "Apr 2024"
+      "end": "Apr 2024",
+      "logoPath": "logos/ubc-logo.png"
     }
   ],
   "experience": [
     {
+      "role": "Machine Learning Engineer",
+      "location1": "PavePal Technologies",
+      "location2": null,
+      "companyUrl": "https://pavepal.ai/",
+      "logoUrl": "logos/pavepal-logo.png",
+      "start": "Aug 2026",
+      "end": "Present",
+      "description": "Built computer vision pipelines for image anonymization and object detection, and automated cloud jobs to process video data and deploy models.",
+      "skills": ["Python", "Git", "GitHub", "GCP", "Docker", "PyTorch", "EgoBlur", "SAM3", "Annonymization", "Object Detection", "Segmentation", "Cloud Computing", "Computer Vision"]
+    },
+    {
+      "role": "Data Scientist",
+      "location1": "PavePal Technologies",
+      "location2": null,
+      "companyUrl": "https://pavepal.ai/",
+      "logoUrl": "logos/pavepal-logo.png",
+      "start": "Apr 2026",
+      "end": "Jun 2026",
+      "description": "Designed an evaluation pipeline for vision-language models used in road condition assessment, checking consistency and reliability before production use.",
+      "skills": ["Albumentations", "VLMs", "APIs", "Python", "Git", "GitHub"]
+    },
+    {
       "role": "Exam Invigilator",
-      "location1": "Computer-Based Testing Facility",
+      "location1": "Open Resource Center for Assessment",
       "location2": "UBC",
-      "companyUrl": "https://cbtf.ubc.ca/",
-      "logoUrl": null,
+      "companyUrl": "https://orca.ubc.ca/",
+      "logoUrl": "logos/ubc-orca-logo.png",
       "start": "Jan 2026",
       "end": "Apr 2026",
       "description": "Monitored computer-based examinations, providing technical troubleshooting and maintaining a calm, secure testing environment for students under high stress.",
@@ -41,7 +72,7 @@
       "location1": "University of British Columbia",
       "location2": null,
       "companyUrl": null,
-      "logoUrl": null,
+      "logoUrl": "logos/mds-logo.png",
       "start": "Nov 2025",
       "end": "Apr 2026",
       "description": "Served on the Master of Data Science Admissions Committee, assisting with the evaluation and selection of incoming candidate applications.",
@@ -57,7 +88,7 @@
       "location1": "UBC MDS",
       "location2": null,
       "companyUrl": null,
-      "logoUrl": null,
+      "logoUrl": "logos/mds-logo.png",
       "start": "Sep 2025",
       "end": "Jun 2026",
       "description": "Acted as the cohort spokesperson by gathering student feedback through surveys, presenting findings to faculty, and organizing social events.",
@@ -69,19 +100,30 @@
       ]
     },
     {
+      "role": "Full Stack Engineer",
+      "location1": "Volentia",
+      "location2": null,
+      "companyUrl": "https://volentia.ca/",
+      "logoUrl": "logos/volentia-logo.png",
+      "start": "Dec 2025",
+      "end": "Feb 2026",
+      "description": "Designed a website for browsing multilingual medical terminology.",
+      "skills": ["Next.js", "TypeScript", "PostgreSQL", "NeonDB", "Railway", "Zapatos"]
+    },
+    {
       "role": "Language Database Administrator",
       "location1": "Volentia",
       "location2": null,
       "companyUrl": "https://volentia.ca/",
-      "logoUrl": null,
+      "logoUrl": "logos/volentia-logo.png",
       "start": "Aug 2024",
-      "end": "Present",
+      "end": "Dec 2025",
       "description": "Managed a multilingual medical terminology database of over 14,000 terms across 10 languages, coordinating with global translators to verify data accuracy.",
       "skills": [
         "Database Management",
         "Cross-Functional Communication",
         "Multilingual Data Curation",
-        "Project Coordination"
+        "Project Coordination", "Excel", "Google Sheets"
       ]
     },
     {
@@ -89,7 +131,7 @@
       "location1": "Volentia",
       "location2": null,
       "companyUrl": "https://volentia.ca/",
-      "logoUrl": null,
+      "logoUrl": "logos/volentia-logo.png",
       "start": "Jun 2023",
       "end": "Aug 2024",
       "description": "Facilitated communication between patients and medical professionals in Hindi, Tamil, Malayalam, and English, and translated clinical research documents.",
@@ -108,7 +150,7 @@
       "location1": "Cognitive Neuroscience of Thought Lab",
       "location2": "UBC",
       "companyUrl": "https://www.christofflab.ca/",
-      "logoUrl": null,
+      "logoUrl": "logos/cog-neuro-lab-logo.png",  
       "start": "May 2023",
       "end": "Sep 2025",
       "description": "Conducted independent research on ADHD and creativity using novel experimental paradigms, and analyzed fMRI data to map functional neural connectivity.",
@@ -124,7 +166,7 @@
       "location1": "Potts Education Studio",
       "location2": null,
       "companyUrl": "https://www.pottseducationstudio.com/",
-      "logoUrl": null,
+      "logoUrl": "logos/potts-logo.png",
       "start": "Sep 2022",
       "end": "Dec 2025",
       "description": "Instructed elementary, high school, and university students in English comprehension and provided specialized coaching for the IELTS exam.",
@@ -140,7 +182,7 @@
       "location1": "Alma Mater Society of UBC",
       "location2": null,
       "companyUrl": "https://www.ams.ubc.ca/support-services/student-services/tutoring/",
-      "logoUrl": null,
+      "logoUrl": "logos/ubc-ams-logo.png",
       "start": "Sep 2022",
       "end": "Aug 2024",
       "description": "Tutored university students in chemistry, biology, statistics, neuroscience, and psychology. Adapted teaching methods to diverse learning styles.",
@@ -156,7 +198,7 @@
       "location1": "Potts Education Studio",
       "location2": null,
       "companyUrl": "https://www.pottseducationstudio.com/",
-      "logoUrl": null,
+      "logoUrl": "logos/potts-logo.png",
       "start": "May 2022",
       "end": "Dec 2025",
       "description": "Evaluated student coursework and provided constructive, tailored feedback to support academic improvement and comprehension.",
@@ -172,7 +214,7 @@
       "location1": "Vision Lab",
       "location2": "UBC",
       "companyUrl": "https://visionlab.psych.ubc.ca/",
-      "logoUrl": null,
+      "logoUrl": "logos/vision-lab-logo.png",
       "start": "Mar 2022",
       "end": "May 2023",
       "description": "Led an independent research project investigating Theory of Mind and autism, programming novel psychological paradigms.",
@@ -188,7 +230,7 @@
       "location1": "UBC Neuroscience Association",
       "location2": null,
       "companyUrl": null,
-      "logoUrl": null,
+      "logoUrl": "logos/una-logo.png",
       "start": "Jan 2022",
       "end": "Apr 2023",
       "description": "Maintained the association's website and designed promotional graphics and social media campaigns to increase event engagement.",
@@ -204,8 +246,8 @@
       "location1": "Vancouver Martial Arts",
       "location2": null,
       "companyUrl": "https://vancouverma.ca/",
-      "logoUrl": null,
-      "start": "Oct 2016",
+      "logoUrl": "logos/vma-logo.png",
+      "start": "Oct 2016",  
       "end": "Jun 2025",
       "description": "Independently structured and led group martial arts classes for children aged 5 to 12, fostering physical fitness and focus.",
       "skills": [

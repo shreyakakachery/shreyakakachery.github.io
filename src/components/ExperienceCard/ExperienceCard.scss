@@ -21,6 +21,12 @@
     flex-wrap: wrap;
   }
 
+  .experience-logo {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: contain;
+  }
+
   .title {
     font-family: $font-display;
     font-size: $fs-2xl;

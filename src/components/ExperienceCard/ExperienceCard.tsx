@@ -7,6 +7,7 @@ interface ExperienceCardProps {
     end: string;
     description: string;
     skills: string[];
+    logoPath?: string | null;
 }
 
 export default function ExperienceCard({
@@ -15,11 +16,19 @@ export default function ExperienceCard({
     start, 
     end, 
     description, 
-    skills
+    skills,
+    logoUrl,
 }: ExperienceCardProps) {
     return (
         <div className="portfolio-card experience-card">
             <div className="card-header">
+                {logoUrl && (
+                    <img
+                        src={logoUrl}
+                        alt={`${role} logo`}
+                        className="experience-logo"
+                    />
+                )}
                 <h3 className="title">
                     {role}
                 </h3>

@@ -5,6 +5,7 @@ interface EducationCardProps {
   institution: string;
   start: string;
   end: string;
+  logoPath?: string | null;
 }
 
 export default function EducationCard({
@@ -12,10 +13,18 @@ export default function EducationCard({
   institution,
   start,
   end,
+  logoPath,
 }: EducationCardProps) {
   return (
     <div className="portfolio-card education-card">
       <div className="card-header">
+      {logoPath && (
+          <img
+            src={logoPath}
+            alt={`${institution} logo`}
+            className="education-logo"
+          />
+        )}
         <h3 className="title">{program}</h3>
         <span className="duration">
           {start} - {end}
