@@ -1,0 +1,511 @@
+@import '../../styles/partials/variables';
+@import '../../styles/partials/mixins';
+
+$timeline-header: 64px;
+$timeline-axis: 7rem;
+$timeline-axis-mobile: 3.5rem;
+$timeline-year-gap: 1.5rem;
+$timeline-night-a: #101a14;
+$timeline-night-b: #080d0a;
+$timeline-glow: #ffd682;
+
+.timeline {
+  // keeps the backdrop (z-index 0) from painting over neighbouring sections
+  isolation: isolate;
+
+  // ---- Backdrop: a dark night wall with fairy lights, clipped to this section
+
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  &__lights {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__night {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba($color-green-deep, 0.55), transparent 70%),
+      linear-gradient(160deg, $timeline-night-a, $timeline-night-b);
+  }
+
+  // titles sit on the dark wall, so they go light
+  .section-title {
+    color: $color-ivory;
+  }
+
+  // ---- Stage: tall, so scrolling it scrubs through time ----------------------
+
+  &__stage {
+    --stage-h: calc(100svh - #{$timeline-header} - #{$space-8});
+    position: relative;
+    z-index: 1;
+  }
+
+  // ---- Pinned layer: always shows one education and one work card ------------
+
+  &__sticky {
+    position: sticky;
+    top: calc(#{$timeline-header} + #{$space-4});
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr $timeline-axis 1fr;
+    align-items: center;
+    height: var(--stage-h);
+    pointer-events: none;
+
+    @include bp-down(md) {
+      grid-template-columns: $timeline-axis-mobile 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+  }
+
+  &__slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    max-height: 100%;
+
+    // warm light pooling behind the card and its heading
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -14% -18%;
+      z-index: -1;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at center,
+        rgba($timeline-glow, 0.3) 0%,
+        rgba($timeline-glow, 0.12) 45%,
+        transparent 72%
+      );
+      pointer-events: none;
+      animation: timeline-glow 5s ease-in-out infinite alternate;
+    }
+
+    &--left {
+      grid-column: 1;
+      padding-right: $space-8;
+    }
+
+    &--right {
+      grid-column: 3;
+      padding-left: $space-8;
+    }
+
+    @include bp-down(md) {
+      justify-content: center;
+      padding: 0 0 0 $space-4;
+
+      &--left,
+      &--right {
+        grid-column: 2;
+        padding-right: 0;
+        padding-left: $space-4;
+      }
+
+      &--left {
+        grid-row: 1;
+      }
+
+      &--right {
+        grid-row: 2;
+      }
+    }
+  }
+
+  // card plus the bubbles on its corners facing the timeline
+  &__stack {
+    position: relative;
+    display: flex;
+    // room for the bubbles that overhang the card's top and bottom
+    margin: $space-6 0;
+    min-height: 0;
+
+    // connector from the card's edge to the marker
+    .timeline__slot--left &::after,
+    .timeline__slot--right &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: $space-8;
+      height: 1px;
+      background-color: $color-gold;
+    }
+
+    .timeline__slot--left &::after {
+      left: 100%;
+    }
+
+    .timeline__slot--right &::after {
+      right: 100%;
+    }
+
+    // phones: the timeline is on the left, so both connectors run leftwards
+    @include bp-down(md) {
+      .timeline__slot--left &::after,
+      .timeline__slot--right &::after {
+        left: auto;
+        right: 100%;
+        width: calc(#{$timeline-axis-mobile} / 2 + #{$space-4});
+      }
+    }
+  }
+
+  // previous bubble on the top corner, next on the bottom corner
+  &__bubbles {
+    position: absolute;
+    top: -$space-6;
+    bottom: -$space-6;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+
+    .timeline__slot--left & {
+      right: -$space-6;
+    }
+
+    .timeline__slot--right & {
+      left: -$space-6;
+    }
+
+    @include bp-down(md) {
+      display: none;
+    }
+  }
+
+  &__bubble {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: hidden;
+    border: $border-width-thick solid $color-gold;
+    border-radius: $radius-full;
+    background-color: $color-ivory-warm;
+    font-family: $font-display;
+    font-size: $fs-lg;
+    color: $color-green-deep;
+    opacity: 0.85;
+    pointer-events: auto;
+    animation: timeline-pop 150ms ease-out both;
+    transition: opacity $transition-fast, transform $transition-fast;
+
+    img {
+      width: 70%;
+      height: 70%;
+      object-fit: contain;
+    }
+
+    &:hover {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    &--empty {
+      visibility: hidden;
+    }
+  }
+
+  &__label {
+    font-family: $font-body;
+    font-size: $fs-xs;
+    font-weight: $fw-medium;
+    letter-spacing: $ls-widest;
+    text-transform: uppercase;
+    color: $color-gold-light;
+    text-shadow:
+      0 0 10px rgba($timeline-glow, 0.9),
+      0 0 26px rgba($timeline-glow, 0.55);
+  }
+
+  &__card {
+    flex: 1;
+    min-width: 0;
+    pointer-events: auto;
+    animation: timeline-in-right 180ms ease-out both;
+
+    &--left {
+      animation-name: timeline-in-left;
+    }
+
+    .portfolio-card {
+      max-height: calc(var(--stage-h) - #{$space-16});
+      overflow-y: auto;
+    }
+
+    @include bp-down(md) {
+      .portfolio-card {
+        padding: $space-4;
+        gap: $space-2;
+        max-height: calc(var(--stage-h) / 2 - #{$space-8});
+      }
+
+      .tags-container {
+        display: none;
+      }
+
+      .title {
+        font-size: $fs-lg;
+      }
+
+      .description {
+        font-size: $fs-sm;
+        line-height: $lh-normal;
+      }
+    }
+  }
+
+  // the lights spill onto the cards
+  .timeline__card .portfolio-card {
+    box-shadow:
+      0 0 36px rgba($timeline-glow, 0.4),
+      0 0 90px rgba($timeline-glow, 0.2);
+  }
+
+  // ---- Marker: fixed in the middle, shows the month at the centre -----------
+
+  &__marker {
+    position: relative;
+    grid-column: 2;
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: $space-2 $space-3;
+    background-color: rgba($timeline-night-a, 0.8);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: $border-width-thick solid $color-gold;
+    border-radius: $radius-lg;
+    line-height: 1.1;
+
+    // a ring that keeps pulsing outwards
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border: $border-width solid $color-gold;
+      border-radius: inherit;
+      animation: timeline-pulse 2.4s ease-out infinite;
+    }
+
+    @include bp-down(md) {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      padding: $space-1 $space-2;
+    }
+  }
+
+  &__marker-month {
+    font-family: $font-body;
+    font-size: $fs-xs;
+    font-weight: $fw-medium;
+    letter-spacing: $ls-widest;
+    text-transform: uppercase;
+    color: $color-gold-light;
+  }
+
+  &__marker-year {
+    font-family: $font-display;
+    font-size: $fs-xl;
+    font-weight: $fw-semibold;
+    color: $color-ivory;
+
+    @include bp-down(md) {
+      font-size: $fs-base;
+    }
+  }
+
+  // ---- Ruler: scrolls natively under the marker ------------------------------
+
+  &__ruler {
+    display: grid;
+    grid-template-columns: 1fr $timeline-axis 1fr;
+    // lets the newest and oldest months reach the marker
+    padding: calc(var(--stage-h) / 2) 0;
+    // tuck under the pinned layer; keeps the stage no taller than the ruler
+    margin-top: calc(-1 * var(--stage-h));
+
+    @include bp-down(md) {
+      grid-template-columns: $timeline-axis-mobile 1fr;
+    }
+  }
+
+  &__list {
+    position: relative;
+    grid-column: 2;
+
+    // the line carries on past the first and last month, through the ruler's
+    // padding, so cards at either end still have a line beside them
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      width: 1px;
+    }
+
+    // stops short of the newest year label that sits on the first row's edge
+    &::before {
+      bottom: calc(100% + #{$timeline-year-gap});
+      height: calc(var(--stage-h) / 2 - #{$timeline-year-gap});
+      background: linear-gradient(to top, rgba($color-gold, 0.6), transparent);
+    }
+
+    &::after {
+      top: 100%;
+      height: calc(var(--stage-h) / 2);
+      background: linear-gradient(to bottom, rgba($color-gold, 0.6), transparent);
+    }
+
+    @include bp-down(md) {
+      grid-column: 1;
+    }
+  }
+
+  &__row {
+    position: relative;
+    height: var(--tick);
+
+    // the line; rows with a year label sit over it and break it
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background-color: rgba($color-gold, 0.6);
+    }
+
+    // break the line around a year label (it sits on this row's top edge)
+    &--year::before {
+      top: $timeline-year-gap;
+    }
+
+    &:has(+ .timeline__row--year)::before {
+      bottom: $timeline-year-gap;
+    }
+
+    // the duration bars stop short of the year label too
+    &--year .timeline__span {
+      top: $timeline-year-gap;
+    }
+
+    &:has(+ .timeline__row--year) .timeline__span {
+      bottom: $timeline-year-gap;
+    }
+  }
+
+  &__tick {
+    position: absolute;
+    top: 50%;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 1px;
+    background-color: $color-gold;
+
+    .timeline__row--january & {
+      left: calc(50% - 8px);
+      width: 16px;
+    }
+  }
+
+  // bars beside the line show how long the current card's role lasted
+  &__span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: $color-gold;
+
+    &--education {
+      right: calc(50% + 6px);
+    }
+
+    &--work {
+      left: calc(50% + 6px);
+    }
+  }
+
+  // year label centred on the line, with the line cut out behind it
+  &__year {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    padding: $space-1 $space-3;
+    line-height: 1;
+    font-family: $font-display;
+    font-size: $fs-xl;
+    font-weight: $fw-medium;
+    letter-spacing: $ls-tight;
+    color: $color-ivory;
+    white-space: nowrap;
+
+    @include bp-down(md) {
+      font-size: $fs-base;
+      padding: $space-1;
+    }
+  }
+}
+
+@keyframes timeline-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+@keyframes timeline-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+
+@keyframes timeline-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes timeline-pulse {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35, 1.25);
+  }
+}
+
+
+@keyframes timeline-glow {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
