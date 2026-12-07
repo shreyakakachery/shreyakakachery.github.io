@@ -1,7 +1,7 @@
 import "./Header.scss";
 
 export default function Header() {
-  const navLinks = ["Home", "Education", "Experience", "Projects", "Contact"];
+  const navLinks = ["Home", "Timeline", "Projects", "Contact"];
 
   return (
     <header className="site-header">
